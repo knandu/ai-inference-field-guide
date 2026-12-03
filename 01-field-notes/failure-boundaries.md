@@ -1,6 +1,6 @@
 # Failure boundaries are engineering results
 
-**Status:** a methodological working principle. This entry does not claim that a particular failure has been reproduced or its cause established.
+**Status:** a methodological working principle.
 
 A controlled negative result can locate a useful boundary: an unsupported representation, a runtime contract, an exhausted resource, or an assumption that did not hold. A crash or bad output alone does not identify which boundary was crossed.
 

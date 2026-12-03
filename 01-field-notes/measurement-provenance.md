@@ -1,6 +1,6 @@
 # Measurements have provenance
 
-**Support:** a measurement discipline illustrated by a documented benchmark interface. No benchmark campaign or numerical result is reported here.
+**Support:** a measurement discipline illustrated by a documented benchmark interface.
 
 The [vLLM serving benchmark documentation](../references.md#serving-benchmarks) exposes workload length, request rate, maximum concurrency, warmups, result capture, and several latency metrics as separate controls or outputs. A benchmark number without those choices is an incomplete account of what was measured.
 

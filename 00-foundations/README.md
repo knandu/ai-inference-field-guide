@@ -32,7 +32,7 @@ Memory, speed, and output quality must be checked for the chosen method and impl
 
 ## Runtime, serving, and useful work
 
-Here, **runtime** means the implementation that loads or materializes an artifact and executes its operations using available kernels and hardware. **Serving** adds request handling, queues, scheduling, batching, admission limits, and lifecycle management. One implementation can do both; this distinction assigns responsibilities, not product categories.
+Here, **runtime** means the implementation that loads or materializes an artifact and executes its operations using available kernels and hardware. **Materialization** turns a saved representation into loaded tensors and runtime state. **Serving** adds request handling, queues, scheduling, batching, admission limits, and lifecycle management. One implementation can do both; this distinction assigns responsibilities, not product categories.
 
 **Latency** describes a duration with a specified start and end. **Throughput** describes completed work per unit time. Time to first token, intervals between tokens, and end-to-end request time answer different questions. Queueing and concurrency make the measurement boundary important. See [measurement provenance](../01-field-notes/measurement-provenance.md).
 

@@ -24,7 +24,7 @@ Some entries explain documented concepts. Others will record observations, measu
 
 Documentation establishes what a source says; it does not prove that a particular deployment behaves that way. A measurement establishes something about the system and protocol that produced it; it does not automatically generalize. A working principle is a useful guide to investigation, not a universal law.
 
-The initial field notes state modest principles and identify their support and boundaries. They do not reconstruct past experiments: no local experiment records are included in this initial commit. In particular, there are no new benchmark results or model-specific empirical claims here.
+The initial field notes state modest principles and identify their support and boundaries. They do not reconstruct past experiments: no local experiment records are included in this initial commit.
 
 ## Finding material
 

@@ -4,7 +4,7 @@ An engineering uncertainty backlog, not a task list or promised research program
 
 ## When does MoE specialization produce physical savings?
 
-**Status:** open for a specified artifact and runtime. [Logical and physical savings](01-field-notes/logical-and-physical-savings.md) establishes the distinction to investigate, not an MoE result.
+**Status:** No artifact/runtime pair selected yet. [Logical and physical savings](01-field-notes/logical-and-physical-savings.md) establishes the distinction to investigate, not an MoE result.
 
 Routing to fewer experts does not by itself specify loaded storage or executed work. What remains unknown here is which transformations survive materialization and execution in a concrete deployment, and with what effect on useful output.
 
@@ -12,7 +12,7 @@ Evidence would include original and transformed artifact identities, routing and
 
 ## When can results from different campaigns be compared?
 
-**Status:** unresolved for any pair of campaigns not yet documented here. [Measurement provenance](01-field-notes/measurement-provenance.md) identifies relevant controls; it supplies no cross-campaign ranking.
+**Status:** No concrete cross-campaign comparison is documented here yet. [Measurement provenance](01-field-notes/measurement-provenance.md) identifies relevant controls; it supplies no cross-campaign ranking.
 
 The unknown is whether differences reflect the system under study or changes in workload, environment, implementation, or metric definition. An overlapping baseline re-run under both protocols, with raw records and uncertainty, could expose some confounders. Missing provenance may leave a comparison indeterminate.
 

@@ -1,6 +1,6 @@
 # Logical savings are not necessarily physical savings
 
-**Support:** a documented implementation example and a working principle, not a local benchmark or an account of a particular MoE specialization experiment.
+**Support:** a documented implementation example and a working principle.
 
 ## Documented example
 
