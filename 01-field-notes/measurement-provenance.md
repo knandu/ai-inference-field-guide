@@ -1,8 +1,32 @@
 # Measurements have provenance
 
-**Support:** a measurement discipline illustrated by a documented benchmark interface.
+## A corresponding configuration differed by 7.5%
 
-The [vLLM serving benchmark documentation](../references.md#serving-benchmarks) exposes workload length, request rate, maximum concurrency, warmups, result capture, and several latency metrics as separate controls or outputs. A benchmark number without those choices is an incomplete account of what was measured.
+The [Qwen investigation](../case-studies/qwen3.6-expert-pruning.md) recorded about **48.38 tok/s** for the reduced MTP-off artifact in one constrained-target campaign and **52.02 tok/s** for the corresponding grafted MTP-off configuration in a later campaign.
+
+That is about 7.5% apart. The recorded runtime commit, executable, and model artifact differed; thermal and background-load state were not sufficiently captured. The cause remains unknown. MTP being off in both runs did not make their provenance identical.
+
+The short target measurements used native server decode timings: concurrency one, 512 input tokens, 128 generated tokens, and medians of three trial means with eight measured requests per trial. Those protocol similarities do not erase the recorded differences.
+
+## Different measurements answered different questions
+
+- The serial vLLM comparison measured per-request decode on a 40-item subset. Its approximately 19% gain was relative to a resident-masked, five-contribution logical reference.
+- A separate vLLM concurrency sweep compared the unmodified donor with the physical derivative. Concurrency-one whole-run output throughput was 148.7 versus 154.5 tok/s, about 4%; the measured gain reached about 23-25% at concurrency 16-64. Whole-run rates include prefill and ramp/tail, so these are not interchangeable with serial decode rates.
+- On the hybrid CPU/GPU target, the relevant campaign-local decode gains were about 17-24%. A separate fully offloaded large-GPU Q8 llama.cpp comparison measured 233.7 tok/s stock versus 220.3 reduced, about 0.94x stock.
+
+**A structural optimization can help in one resource regime and not another.** Do not pool these measurements into one pruning-speedup number.
+
+The target comparisons themselves were:
+
+| Campaign-local comparison | Stock decode tok/s | Reduced decode tok/s | Change |
+| --- | ---: | ---: | ---: |
+| Earlier campaign, MTP off, 128 output tokens | 41.28 | 48.38 | +17.2% |
+| Later graft campaign, original MTP on, 128 output tokens | 58.19 | 70.81 | +21.7% |
+| Later graft campaign, original MTP on, 2048 output tokens | 57.74 | 71.32 | +23.5% |
+
+The longer-output result used two single-request repetitions rather than the short protocol's three trial means. There was no fresh stock-off arm in the later campaign; these rows are not one four-arm MTP experiment. Stock and reduced Q4-family artifacts also had [different representations](labels-and-physical-representation.md), so target gains are configuration-level results rather than pruning-only effects.
+
+Prompt processing was another metric: the short later-campaign MTP-on comparison measured 187.44 versus 243.93 tok/s prefill. That does not establish a corresponding decode gain. Nor do timing or draft-acceptance counters establish task quality.
 
 ## Working principle
 
@@ -17,8 +41,10 @@ Do not silently exclude failed requests from a claim about service performance. 
 
 Within one campaign, controls can make a particular comparison defensible; shared campaign membership alone does not make it fair. Across campaigns, environments or protocols may differ in ways that explain the result. List those differences and remeasure under aligned conditions when a causal comparison matters.
 
+The [vLLM benchmark interface](../references.md#serving-benchmarks) makes several of these choices explicit: workload length, arrival rate, concurrency, warmups, result capture, and latency metrics are separate controls or outputs.
+
 ## Boundary
 
 This is not a universal benchmark protocol. An exploratory probe can be useful with an incomplete record if its limits are explicit. Repeated measurements describe variability under the tested conditions; they do not establish portability to other workloads or implementations.
 
-See the [comparison question](../open-questions.md#when-can-results-from-different-campaigns-be-compared) before treating unrelated numbers as a ranking.
+The [cross-campaign discrepancy](../open-questions.md#why-did-corresponding-target-runs-differ-by-about-75) remains open rather than receiving a plausible but untested explanation.

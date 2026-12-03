@@ -26,6 +26,8 @@ In a conventional **dense** transformer, tokens use the same dense blocks. In a 
 
 Selection is not eviction: an expert unused for one token need not be absent from memory. Routing, placement, communication, and kernel implementation belong in the execution account. [Switch Transformers](../references.md#mixture-of-experts) is a concrete sparsely activated architecture, not a specification for all MoE models.
 
+The [MoE width distinctions](moe-widths.md) separate resident, selected, normalized, contributing, executed, and allocated experts using the Qwen model-surgery example.
+
 **Representation** includes tensor shapes, data types, packing, and metadata, not just the abstract parameter count. **Quantization** represents values with fewer bits; it can apply to weights, activations, or cache data, depending on the method. A weight format does not by itself specify the arithmetic precision of every operation.
 
 Memory, speed, and output quality must be checked for the chosen method and implementation. Lower nominal bit width is not an end-to-end speed guarantee. See the [quantization overview](../references.md#quantization) and [logical and physical savings](../01-field-notes/logical-and-physical-savings.md).

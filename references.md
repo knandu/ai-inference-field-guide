@@ -37,3 +37,29 @@ The unstructured-pruning example retains `weight_orig` and adds `weight_mask`. T
 [vLLM: vllm bench serve](https://docs.vllm.ai/en/stable/cli/bench/serve/).
 
 Documents workload, arrival-rate, concurrency, warmup, result-capture, and latency-metric controls used to illustrate [measurement provenance](01-field-notes/measurement-provenance.md). The reference does not endorse a benchmark default or supply results.
+
+## Qwen3.6-35B-A3B
+
+[Qwen: Qwen3.6-35B-A3B model card](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) and [donor configuration at revision 345d467b117d1fd5eda9b879a5988de9ae5f47a7](https://huggingface.co/Qwen/Qwen3.6-35B-A3B/raw/345d467b117d1fd5eda9b879a5988de9ae5f47a7/config.json).
+
+Primary sources for the donor's 40-layer structure, expert counts, dimensions, repeating hybrid-attention layout, and MTP component in the [model note](models/qwen3.6-35b-a3b.md). Properties of the reduced derivative come from the investigation, not the upstream model card.
+
+## Gated DeltaNet
+
+Songlin Yang, Jan Kautz, and Ali Hatamizadeh, [Gated Delta Networks: Improving Mamba2 with Delta Rule](https://arxiv.org/abs/2412.06464), arXiv:2412.06464.
+
+Supports the model note's working picture of recurrent matrix-valued state, gating, and delta-rule updates. The Qwen configuration, not this paper, establishes where Qwen places those layers.
+
+## Multi-token prediction and speculation
+
+[vLLM: Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/).
+
+Background for proposing and verifying tokens, including MTP as a speculation method. This current documentation is not the source of the historical adapted-runtime results or a claim that upstream supports the modified model.
+
+## Expert-pruning investigation
+
+The author's Qwen3.6-35B-A3B expert-pruning/model-surgery investigation, November 2026, with synthesis assembled in December 2026. Retained model-structure, vLLM, llama.cpp deployment, validation, quantization-metadata, and MTP-graft records are the primary basis for the [case study](case-studies/qwen3.6-expert-pruning.md) and its linked notes. They are author-held records, not a public reproduction package; this guide retains aggregate findings without copying protected workload data, private selection details, or runtime patches.
+
+Public narrative: [Can Expert Pruning Buy Back Serving Capacity and Decode Speed?](https://www.linkedin.com/pulse/can-expert-pruning-buy-back-serving-capacity-decode-kirubanandan-6wtte/).
+
+The article provides context. Where its shorthand loses distinctions between references, campaigns, validation scope, or artifacts, the guide follows the more specific investigation records.

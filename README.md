@@ -24,7 +24,7 @@ Some entries explain documented concepts. Others will record observations, measu
 
 Documentation establishes what a source says; it does not prove that a particular deployment behaves that way. A measurement establishes something about the system and protocol that produced it; it does not automatically generalize. A working principle is a useful guide to investigation, not a universal law.
 
-The initial field notes state modest principles and identify their support and boundaries. They do not reconstruct past experiments: no local experiment records are included in this initial commit.
+The [Qwen expert-pruning case study](case-studies/qwen3.6-expert-pruning.md) connects one investigation to the model notes and reusable lessons. Measurements stay attached to their configuration and campaign; interpretations and unresolved mechanisms remain distinguishable from the results.
 
 ## Finding material
 
@@ -32,7 +32,9 @@ The initial field notes state modest principles and identify their support and b
 | --- | --- |
 | [Foundations](00-foundations/README.md) | What must I understand to read the notes? |
 | [Logical and physical savings](01-field-notes/logical-and-physical-savings.md) | Did a logical change survive materialization and execution? |
+| [Architecture becomes runtime contract](01-field-notes/architecture-becomes-runtime-contract.md) | Where did model regularities become implementation assumptions? |
 | [Measurement provenance](01-field-notes/measurement-provenance.md) | Under what conditions does a comparison mean something? |
+| [Labels and representation](01-field-notes/labels-and-physical-representation.md) | What does an artifact label leave unspecified? |
 | [Failure boundaries](01-field-notes/failure-boundaries.md) | What can a controlled negative result establish? |
 | [Model and runtime notes](models/README.md) | What has been learned about a particular engineering object? |
 | [Agents](agents/README.md) | How might inference interact with tools, state, and supervision? |
