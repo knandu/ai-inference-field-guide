@@ -32,9 +32,9 @@ Prompt processing was another metric: the short later-campaign MTP-on comparison
 
 ## An accuracy pass can hide a cost failure
 
-**Measured:** in the [rank-eight weighting comparison](execution-width-two-decisions.md), PRESERVE_ROUTED_SUM showed no accuracy loss but exceeded the RED thresholds for tokens per correct answer and truncations. Passing an accuracy gate did not make that arm an efficiency success.
+**Measured:** in the [rank-eight weighting comparison](execution-width-two-decisions.md), PRESERVE_ROUTED_SUM had no accuracy loss but exceeded the pre-set token-cost and truncation gates in this run. The accuracy result alone would have missed those measured cost changes.
 
-**Observed:** the paired arms ran on one instance without restart, with an OFF sentinel at the end; a separate restart-drift measurement supplied a noise floor.
+**Measured:** the paired arms used one run order on one instance without restart or repeats, with a small long-item set and an OFF sentinel at the end; a separate restart-drift measurement supplied a noise floor.
 
 **Design rationale:** this is a cheap in-session A/B pattern, not replication. Gate on cost per useful answer as well as correctness, and distinguish a small shift from zero when it is above measured drift.
 

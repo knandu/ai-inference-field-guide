@@ -13,7 +13,7 @@ Zeroing is a weight-semantics operation. Skipping is an execution operation. The
 
 ## A weighting experiment that did not skip experts
 
-**Observed, vLLM BF16:** a rank-eight lever scaled combine weights after top-eight selection. Selected IDs were unchanged and all eight experts still executed. With the hook off, the scale was exactly 1.0 and output was bit-identical to the unpatched path in the recorded check.
+**Measured, vLLM BF16:** a rank-eight lever scaled combine weights after top-eight selection. Selected IDs were unchanged and all eight experts still executed. With the hook off, the scale was exactly 1.0 and output was bit-identical to the unpatched path in the recorded check.
 
 **Observed rules and measured mean mass:** `S` is the original selected-weight sum, one here; `w8` is the eighth-ranked weight.
 
@@ -25,14 +25,14 @@ Zeroing is a weight-semantics operation. Skipping is an execution operation. The
 
 **Measured:** at the reported retained mass, preservation rescales the surviving contributions by about 1.081. The run order on one instance, without restart, was OFF, NO_RENORM, PRESERVE, then an OFF sentinel. The evaluations contained 420 records and 54 long items. Comparisons were paired per item against hooked OFF, with bootstrap 95% confidence intervals and gates fixed beforehand for accuracy, reasoning length, truncation, and tokens per correct answer.
 
-**Measured, differences from OFF:** token columns below are mean generated-token differences; brackets are 95% confidence intervals.
+**Measured, differences from OFF, one instance and one run order without repeats:** token columns below are mean generated-token differences; brackets are 95% confidence intervals.
 
 | Arm | 420-record correct | 420-record tokens | Long-item tokens | Long truncations | Recorded class |
 | --- | ---: | ---: | ---: | --- | --- |
 | NO_RENORM | +6 (+1.4 percentage points) | -123 [-268, -6] | -102 [-388, +172] | No change | GREEN |
 | PRESERVE_ROUTED_SUM | +1 | +15 [-137, +143] | +446 [+40, +907] | +3 | AMBER-type |
 
-**Observed:** PRESERVE exceeded the RED thresholds for tokens per correct answer and truncations, without accuracy loss. Its overall AMBER-type classification must not hide those cost-gate failures. The conservative accuracy conclusion is **no loss in either arm**, not an accuracy gain for NO_RENORM.
+**Measured:** PRESERVE exceeded the pre-set token-cost and truncation gates in this run, without accuracy loss. **Inferred:** its recorded AMBER-type classification is a run-specific cost result, not a general judgment about renormalization. The conservative accuracy conclusion is **no loss in either arm**, not an accuracy gain for NO_RENORM.
 
 **Measured, separate six-prompt smoke check:** reported log-probability shifts were 0.17-0.28 for NO_RENORM and up to 1.97 for PRESERVE, with token divergence in the latter. Measured restart-to-restart drift was about 0.11: NO_RENORM was roughly 1.5-2.5 times that floor, small but not zero; PRESERVE was about 18 times it.
 
@@ -58,9 +58,9 @@ Zeroing is a weight-semantics operation. Skipping is an execution operation. The
 
 **Inferred:** a weighting result at the first dose cannot establish the effect at the other two. Keeping weights leaves each retained expert's contribution unchanged, but the total routed sum shrinks while the shared expert's contribution does not. It does not preserve the overall routed/shared balance.
 
-**Measured and inferred, implementation check:** physical-versus-logical probe log-probability deltas of 0.005-0.06 support the intended drop-the-tail formula; an additional approximately 1.24x rescale would not fit that observation. This is evidence about which formula the checkpoint implements, not which weighting would perform better.
+**Measured and inferred, implementation check:** physical-versus-logical probe log-probability deltas of 0.005-0.06 were consistent with the intended drop-the-tail formula in those captures and suggest that an additional approximately 1.24x rescale was not applied. These limited probes concern the implemented formula, not which weighting would perform better.
 
-**Observed, validation boundary:** the retained materialization records do not support describing the top-five long evaluation as "54/54 identical." After the recorded longer-budget recovery pass, the selected logical reference passed 54/54; the physical five-way model passed 51/54, then 53/54 on a fresh boot. Matching 54/54 pass outcomes belongs to the eight-way physical/logical comparison, and pass outcomes are not identical token streams.
+**Documented and measured, validation boundary:** the article describes the physical model as "statistically tied" with the runtime-masked reference on the long evaluation. After the recorded longer-budget recovery pass, the selected logical reference passed 54/54; the physical five-way model passed 51/54, then 53/54 on a fresh boot. The eight-way physical and logical arms both passed 54/54; pass outcomes are not identical token streams. **Inferred:** these small, unevenly repeated comparisons are consistent with the article's exploratory framing and leave a directional quality comparison unresolved.
 
 **Observed omission:** renormalize-over-five was never run. The rank-eight result is not evidence that renormalization hurts top-five quality.
 
@@ -68,7 +68,7 @@ Zeroing is a weight-semantics operation. Skipping is an execution operation. The
 
 **Measured:** 18% of captured rows had exactly equal seventh and eighth weights. The descending-order check found zero violations; this was an empirical check, not a source-level guarantee of ordering.
 
-**Inferred:** at an exact tie, list position rather than weight magnitude decides which expert is dropped. Frequent exact ties suggest low-precision router weights or arithmetic, but do not isolate their cause. A similar issue may occur at the fifth/sixth cutoff. That is consistent with the December article's near-tie explanation for two of eight mismatched materialization probe streams, not proof of the explanation.
+**Inferred:** at an exact tie in the captured rows, list position rather than weight magnitude appears to decide which expert is dropped. Frequent exact ties suggest low-precision router weights or arithmetic, but do not isolate their cause. A similar issue may occur at the fifth/sixth cutoff. The December article describes the two nonmatching materialization probe streams out of eight as appearing consistent with near-ties at that cutoff, not as a verified cause.
 
 ## Working principle and boundary
 

@@ -14,7 +14,7 @@ Zeroing three combine weights changed throughput by less than 1%. The five-dispa
 
 **Design rationale:** do not confuse skipping work with choosing weights. Keeping the retained weights versus renormalizing them is a separate [model-math decision](execution-width-two-decisions.md).
 
-These were MTP-off measurements on one large GPU and a 40-item serial subset. The logical and physical arms used different runtime builds and boots, generated different token counts, and differed in residency too. The result demonstrates a useful configuration-level gain, not an isolated attribution of all 19% to dispatch width.
+These were MTP-off measurements on one large GPU and a 40-item serial subset. The logical and physical arms used different runtime builds and boots, generated different token counts, and differed in residency too. The result suggests a useful configuration-level gain in this experiment, not an isolated attribution of all 19% to dispatch width.
 
 ## Smaller residency made room for KV
 
@@ -28,7 +28,7 @@ The recorded vLLM startup allocation also changed:
 
 About 15.45 GiB moved from weight residency to KV allocation in this configuration. This is a different mechanism from dispatching fewer experts:
 
-**Reducing execution width removes expert work. Reducing resident width can save weight memory.**
+**Working model for this deployment: reducing execution width can remove expert work; reducing resident width can save weight memory.**
 
 More reported KV-token capacity does not imply the same proportional increase in real user concurrency. Request lengths, scheduling, other state, and latency targets still constrain the service. See [MoE widths](../00-foundations/moe-widths.md) for the quantities being separated.
 
@@ -38,7 +38,7 @@ More reported KV-token capacity does not imply the same proportional increase in
 
 **Observed:** in the consumer llama.cpp deployment, GPU model buffers fell from 1,921 to 1,282 MiB. Routed experts lived in system memory there, and stock/reduced quantization recipes differed.
 
-**Inferred:** that buffer reduction cannot be assigned to pruning alone. Parts of the adapted expert-cache accounting still reserved for selected width eight rather than executed width five; this is not a claim about vLLM KV accounting. Additional usable serving room on that consumer deployment was not measured.
+**Inferred:** as the article suggests, that buffer reduction likely reflects the differing quantization recipes as much as pruning. Parts of the adapted expert-cache accounting still reserved for selected width eight rather than executed width five; this is not a claim about vLLM KV accounting. Additional usable serving room on that consumer deployment was not measured.
 
 ## Working principle
 

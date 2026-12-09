@@ -18,7 +18,7 @@ The [November 24 article](../references.md#expert-pruning-investigation) describ
 
 **Observed:** the reduced primary path selected eight, normalized over eight, kept the original weights of ranks one through five, and executed five without renormalizing. Separately, a rank-eight weighting lever tested dropping versus rescaling without skipping any expert. The [field note](../01-field-notes/execution-width-two-decisions.md) records those two decisions and the larger dose implied by dropping three experts.
 
-**Observed:** a later GGUF graft copied the publisher's 20 MTP tensors unchanged. Recorded hash checks matched all 733 reduced-trunk tensors byte-for-byte before and after the graft. The primary network executed five experts; the grafted MTP path retained eight. Those checks establish preservation relative to the graft's inputs, not semantic quality.
+**Observed:** a later GGUF graft copied the publisher's 20 MTP tensors unchanged. Recorded hash checks matched all 733 reduced-trunk tensors byte-for-byte before and after the graft. The primary network executed five experts; the grafted MTP path retained eight. Those recorded checks support preservation relative to the graft's inputs, not semantic quality.
 
 ## Evidence by artifact
 
@@ -31,7 +31,7 @@ The [November 24 article](../references.md#expert-pruning-investigation) describ
 | Zero versus skip: less than 1% versus about 19% | vLLM BF16 | No |
 | Decode +17.2% / +21.7%, prompt processing +30.1%, GPU model buffers | llama.cpp GGUF Q4-family deployment | Yes: different recipes; imatrix metadata only in stock |
 
-**Observed, recorded identities:** these are full SHA-256 values from the retained evidence, not fresh hashes of unavailable model files.
+**Measured, recorded identities:** these are full SHA-256 values from the retained evidence, not fresh hashes of unavailable model files.
 
 | Object identified | SHA-256 |
 | --- | --- |
@@ -48,19 +48,19 @@ The [November 24 article](../references.md#expert-pruning-investigation) describ
 
 ## Results
 
-**Measured, rank-eight weighting:** neither arm showed accuracy loss against hooked OFF. Keeping the surviving weights passed the recorded gates; preserving routed mass increased long-answer tokens by 446 [40, 907] and added three truncations. The [weighting note](../01-field-notes/execution-width-two-decisions.md) keeps the paired intervals and gate failures next to this result.
+**Measured, rank-eight weighting:** no accuracy loss in either arm was observed against hooked OFF in this run. Keeping the surviving weights passed the recorded gates; preserving routed mass increased long-answer tokens by 446 [40, 907] and added three truncations, exceeding the pre-set token-cost and truncation gates in this run. This was one instance and one run order, without repeats, with a small long-item set; the [weighting note](../01-field-notes/execution-width-two-decisions.md) retains the paired intervals and limits.
 
-**Measured, materialization:** physical-versus-logical probe log-probability deltas were 0.005-0.06, and six of eight top-five probe continuations matched. After the recorded longer-budget recovery pass, the selected five-contribution logical reference passed 54/54 long items; physical five-way runs passed 51/54 and 53/54. Eight-way physical and logical arms both passed 54/54. These are bounded materialization checks, not a claim that five equals eight, that every output was identical, or that renormalize-over-five was evaluated.
+**Documented and measured, materialization:** the article describes the physical model as "statistically tied" with the runtime-masked reference and the probe comparisons as "near-identical." In the retained probe captures, physical-versus-logical log-probability deltas were 0.005-0.06, and six of eight top-five continuations matched exactly. After the recorded longer-budget recovery pass, the selected five-contribution logical reference passed 54/54 long items; physical five-way runs passed 51/54 and 53/54. Eight-way physical and logical arms both passed 54/54. **Inferred:** these small, unevenly repeated runs are consistent with the article's exploratory framing, not a directional quality verdict. This checks physical versus masked, not five versus eight; the article's evidence for five being enough comes from day-to-day use on the target workload. Renormalize-over-five was never run.
 
 **Observed, evaluation caveats:** the Tamil evaluation items were model-authored, with native-speaker review pending. Treat aggregate accuracy within that limit. The retained materialization summary does not establish the long instrument's original construction or independence; do not relabel it as a public benchmark.
 
 **Measured, execution and deployment:** zeroing three contributions changed serial vLLM throughput by less than 1%, while the physical five-dispatch configuration gained about 19%. The consumer deployment's campaign-local gains were +17.2% decode without MTP, +21.7% with the original MTP head, and +30.1% prompt processing in the MTP campaign. Stock and reduced GGUF quantization recipes differed. These are configuration-level gains, not pruning-only effects.
 
-**Observed and inferred:** GPU model buffers fell from 1,921 to 1,282 MiB, but routed experts were host-resident and quantization differed. That reduction cannot be attributed to expert removal alone. More usable serving room on that consumer deployment remains unmeasured; memory headroom is not a concurrency benchmark. See [savings](../01-field-notes/logical-and-physical-savings.md) and [measurement provenance](../01-field-notes/measurement-provenance.md).
+**Measured and inferred:** GPU model buffers fell from 1,921 to 1,282 MiB, but routed experts were host-resident and quantization differed. As the article suggests, that reduction likely reflects the differing quantization recipes as much as pruning. More usable serving room on that consumer deployment remains unmeasured; memory headroom is not a concurrency benchmark. See [savings](../01-field-notes/logical-and-physical-savings.md) and [measurement provenance](../01-field-notes/measurement-provenance.md).
 
 ## Failed attempts
 
-**Measured, earlier candidate-pool experiment:** an unconstrained cut around 20% caused roughly a 35% drop in Tamil comprehension and about 29% output-format failures. Routing frequency alone was not a sufficient removal policy.
+**Measured, earlier candidate-pool experiment:** in that run, an unconstrained cut around 20% was associated with roughly a 35% drop in Tamil comprehension and about 29% output-format failures. **Inferred:** routing frequency alone appeared insufficient for that attempted cut.
 
 **Observed response:** subsequent cuts used per-layer caps, protection of instruction/format behavior, predictions frozen before evaluation, and a random same-size control. These are the publicly described guardrails, not a disclosure of the private selection procedure.
 

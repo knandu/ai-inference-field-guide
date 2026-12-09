@@ -26,7 +26,7 @@ A controlled reserve-accounting variant could measure those consequences without
 
 ## Does renormalizing over executed experts cost more as more experts are dropped?
 
-**Measured:** the [rank-eight experiment](01-field-notes/execution-width-two-decisions.md) compared keeping versus rescaling the remaining seven weights. Preserving routed mass increased long-answer token cost and truncations without accuracy loss. That is evidence at one dose, not at execution width five.
+**Measured:** the [rank-eight experiment](01-field-notes/execution-width-two-decisions.md) compared keeping versus rescaling the remaining seven weights. Preserving routed mass exceeded the pre-set token-cost and truncation gates in this run, without accuracy loss. That is evidence at one dose on one instance and one run order without repeats, not at execution width five.
 
 **Observed omission:** the reduced path selected and normalized eight, then retained five without renormalization. The renormalize-over-five arm was never run; selecting five from the outset would be another routing intervention.
 
@@ -40,7 +40,7 @@ Trace another model's routing and dispatch through its implementation and measur
 
 ## How does MTP interact with the modified primary network?
 
-The graft retained the original width-eight MTP head alongside a five-execution primary network. Campaign-local MTP-on speed gains were measured, but a paired stock-on versus reduced-on quality evaluation was not completed. Tensor hashes and draft-acceptance counters establish integrity and activity, not task quality.
+The graft retained the original width-eight MTP head alongside a five-execution primary network. Campaign-local MTP-on speed gains were measured, but a paired stock-on versus reduced-on quality evaluation was not completed. Recorded tensor hashes and draft-acceptance counters are limited checks on integrity and activity, not task quality.
 
 A same-campaign comparison with and without MTP on both models, including task outcomes, acceptance counts, and end-to-end timings, could show what composes and what changes. The reason for the observed MTP-on performance difference remains open.
 
@@ -48,7 +48,7 @@ A same-campaign comparison with and without MTP on both models, including task o
 
 **Measured:** the published consumer comparisons gained 17.2% decode with MTP off and 21.7% with MTP on, in different campaigns. **Observed:** the grafted MTP head still executed eight experts alongside the five-expert primary network.
 
-**Open:** why the relative gain appears larger is unknown. The campaign difference and quantization confound prevent reading this as a controlled interaction effect. A same-campaign stock/reduced, MTP-off/on comparison, with matched representations and quality checks, would separate this question from graft integrity.
+**Inferred:** in this deployment, the optimization appears to compose with speculative decoding; why the relative gain appears larger remains open. The campaign difference and quantization confound prevent reading this as a controlled interaction effect. A same-campaign stock/reduced, MTP-off/on comparison, with matched representations and quality checks, would separate this question from graft integrity.
 
 ## Where should agent state and computation live?
 

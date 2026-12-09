@@ -1,6 +1,6 @@
 # The widths of an MoE deployment
 
-"How many experts?" proved too imprecise during the [Qwen model-surgery investigation](../case-studies/qwen3.6-expert-pruning.md). Here is a distinction that made the implementation and its measurements easier to reason about.
+"How many experts?" was too imprecise during the [Qwen model-surgery investigation](../case-studies/qwen3.6-expert-pruning.md). Here is a distinction that made the implementation and its measurements easier to reason about.
 
 These are working terms from one investigation, not a universal MoE taxonomy:
 
