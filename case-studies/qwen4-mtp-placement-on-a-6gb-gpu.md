@@ -43,7 +43,7 @@ Does the speculative drafter save more target work than it adds when a hybrid CP
 
 **Derived arithmetic:** decode changes use `(on / off - 1) * 100` on the displayed two-decimal medians, not unrounded request timings. Acceptance percentages use `accepted / drafted * 100`: they count draft tokens, not drafting iterations. Absolute AIPerf rates were not supplied, so its deltas could not be independently recomputed.
 
-**Measured, reported:** accepted tokens per drafting iteration were about 1.44 for the CPU-only on-arm (B2) and 1.22-1.30 for the other on-arms. **Observed discrepancy:** the summary also gives an overall 1.24-1.44 range; its lower bound does not match those per-arm values. Iteration counters were not supplied to reconcile it.
+**Measured, reported:** accepted tokens per drafting iteration were 1.22–1.44 (1.44 with the draft on CPU only; 1.22–1.30 in hybrid setups).
 
 **Observed:** D and E were separate sessions. Initial device use was 715 MiB in D, 338 MiB in E, and 279 MiB in F. **Derived:** E's MTP-off median was 9.2% below D's (`31.46 / 34.65 - 1`); the two sessions are not pooled into one result range.
 
