@@ -26,7 +26,9 @@ A controlled reserve-accounting variant could measure those consequences without
 
 ## Does renormalizing over executed experts cost more as more experts are dropped?
 
-**Measured:** the [rank-eight experiment](01-field-notes/execution-width-two-decisions.md) compared keeping versus rescaling the remaining seven weights. Preserving routed mass exceeded the pre-set token-cost and truncation gates in this run, without accuracy loss. That is evidence at one dose on one instance and one run order without repeats, not at execution width five.
+**Measured:** the [rank-eight experiment](01-field-notes/execution-width-two-decisions.md) compared keeping versus rescaling the remaining seven weights. Preserving routed mass exceeded the pre-set token-cost and truncation gates, without accuracy loss. That tested one dose, not execution width five.
+
+**Limits (rank-eight experiment):** one instance, one run order, no repeats, small evaluation sets.
 
 **Observed omission:** the reduced path selected and normalized eight, then retained five without renormalization. The renormalize-over-five arm was never run; selecting five from the outset would be another routing intervention.
 
@@ -40,7 +42,7 @@ Trace another model's routing and dispatch through its implementation and measur
 
 ## How does MTP interact with the modified primary network?
 
-The graft retained the original width-eight MTP head alongside a five-execution primary network. Campaign-local MTP-on speed gains were measured, but a paired stock-on versus reduced-on quality evaluation was not completed. Recorded tensor hashes and draft-acceptance counters are limited checks on integrity and activity, not task quality.
+The graft retained the original width-eight MTP head alongside a five-execution primary network. Campaign-local MTP-on speed gains were measured, but a paired stock-on versus reduced-on quality evaluation was not completed. Tensor hash checks compared tensors before and after the graft; draft-acceptance counters recorded speculation activity, not task quality.
 
 A same-campaign comparison with and without MTP on both models, including task outcomes, acceptance counts, and end-to-end timings, could show what composes and what changes. The reason for the observed MTP-on performance difference remains open.
 

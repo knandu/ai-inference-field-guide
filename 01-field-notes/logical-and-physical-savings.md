@@ -14,7 +14,7 @@ Zeroing three combine weights changed throughput by less than 1%. The five-dispa
 
 **Design rationale:** do not confuse skipping work with choosing weights. Keeping the retained weights versus renormalizing them is a separate [model-math decision](execution-width-two-decisions.md).
 
-These were MTP-off measurements on one large GPU and a 40-item serial subset. The logical and physical arms used different runtime builds and boots, generated different token counts, and differed in residency too. The result suggests a useful configuration-level gain in this experiment, not an isolated attribution of all 19% to dispatch width.
+**Limits:** MTP-off, one large GPU, a 40-item serial subset; the arms used different runtime builds and boots, generated different token counts, and differed in residency. This was a configuration-level comparison, not a dispatch-width-only test.
 
 ## Smaller residency made room for KV
 
@@ -28,7 +28,7 @@ The recorded vLLM startup allocation also changed:
 
 About 15.45 GiB moved from weight residency to KV allocation in this configuration. This is a different mechanism from dispatching fewer experts:
 
-**Working model for this deployment: reducing execution width can remove expert work; reducing resident width can save weight memory.**
+**Observed in this deployment:** narrower execution skipped expert work; lower weight residency left more room for KV allocation.
 
 More reported KV-token capacity does not imply the same proportional increase in real user concurrency. Request lengths, scheduling, other state, and latency targets still constrain the service. See [MoE widths](../00-foundations/moe-widths.md) for the quantities being separated.
 
