@@ -1,16 +1,18 @@
 # MoE expert pruning and execution-width reduction
 
+**Scope:** this weighting-and-evidence account describes the same investigation as [Qwen3.6 expert pruning: from masking to model surgery](qwen3.6-expert-pruning.md), the materialization and runtime-integration overview.
+
 ## Question
 
-**Design rationale:** ask two questions separately: can workload-constrained expert removal reclaim resident capacity, and can executing fewer selected experts save work without unacceptable behavior?
+**Design rationale:** ask two questions separately: can workload-constrained expert removal reduce weight residency, and can executing fewer selected experts save work without unacceptable behavior?
 
-The [November 24 article](../references.md#expert-pruning-investigation) describes the candidate-pool experiment; the December 3 article follows materialization and deployment. The earlier [materialization overview](qwen3.6-expert-pruning.md) retains the runtime-integration account. This case study adds weighting semantics and the evidence boundaries that matter when combining those results.
+The [November 24 article](../references.md#expert-pruning-investigation) describes the candidate-pool experiment; the December 3 article follows materialization and deployment.
 
 ## System
 
 **Documented:** Qwen3.6-35B-A3B has 40 primary layers, each with 256 routed experts and one shared expert, with top-eight routed selection. See the [existing model note](../models/qwen3.6-35b-a3b.md) and its upstream references.
 
-**Observed:** experiments used vLLM BF16 on a GPU host and adapted llama.cpp GGUF artifacts on a Ryzen 7 9700X with 64 GB RAM and a GTX 1660 Super 6 GB. These were different evidence paths, not one interchangeable model/runtime pair.
+**Observed:** experiments used vLLM BF16 on a large GPU (model and VRAM size not specified here) and adapted llama.cpp GGUF artifacts on a Ryzen 7 9700X with 64 GB RAM and a GTX 1660 Super 6 GB. These were different evidence paths, not one interchangeable model/runtime pair.
 
 ## What was done
 
@@ -58,7 +60,9 @@ The [November 24 article](../references.md#expert-pruning-investigation) describ
 
 **Measured, execution and deployment:** zeroing three contributions changed serial vLLM throughput by less than 1%, while the physical five-dispatch configuration gained about 19%. The consumer deployment's campaign-local gains were +17.2% decode without MTP, +21.7% with the original MTP head, and +30.1% prompt processing in the MTP campaign. Stock and reduced GGUF quantization recipes differed. These are configuration-level gains, not pruning-only effects.
 
-**Measured and inferred:** GPU model buffers fell from 1,921 to 1,282 MiB, but routed experts were host-resident and quantization differed. As the article suggests, that reduction likely reflects the differing quantization recipes as much as pruning. More usable serving room on that consumer deployment remains unmeasured; memory headroom is not a concurrency benchmark. See [savings](../01-field-notes/logical-and-physical-savings.md) and [measurement provenance](../01-field-notes/measurement-provenance.md).
+**Observed capacity boundary:** the [vLLM startup KV figures](../01-field-notes/logical-and-physical-savings.md#smaller-residency-made-room-for-kv) on the large-GPU system report allocated space, not measured serving capacity.
+
+**Measured and inferred:** in adapted llama.cpp on the Ryzen 7 9700X with 64 GB RAM and GTX 1660 Super 6 GB, GPU model buffers fell from 1,921 to 1,282 MiB, but routed experts were host-resident and quantization differed. As the article suggests, that reduction likely reflects the differing quantization recipes as much as pruning. Additional usable serving capacity in this hybrid CPU/GPU configuration remains unmeasured; memory headroom is not a concurrency benchmark. See [savings](../01-field-notes/logical-and-physical-savings.md) and [measurement provenance](../01-field-notes/measurement-provenance.md).
 
 ## Failed attempts
 

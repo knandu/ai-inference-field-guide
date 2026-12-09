@@ -1,6 +1,8 @@
 # Qwen3.6 expert pruning: from masking to model surgery
 
-The starting observation was that a constrained workload appeared not to depend strongly on every routed expert. The engineering question was whether that observation could become a smaller inference artifact, less executed work, or more serving room.
+**Scope:** this materialization and runtime-integration overview describes the same investigation as [MoE expert pruning and execution-width reduction](moe-expert-pruning-and-width-reduction.md), which focuses on weighting semantics and evidence boundaries.
+
+The starting observation was that a constrained workload appeared not to depend strongly on every routed expert. The engineering question was whether that observation could become a smaller inference artifact or less executed work.
 
 The donor already ran on the target. This was an efficiency investigation, not a demonstration that pruning was required to make it runnable.
 
@@ -30,9 +32,9 @@ Conversion, quantization, and enabling MTP introduce further seams. Hash equalit
 
 ## Representative serving evidence
 
-In one serial BF16 vLLM comparison, zeroing three selected experts' contributions barely changed throughput, while the physically reduced five-dispatch configuration was about **19% faster** than that logical reference. Reduced weight residency also left about **15.45 GiB more allocation for KV** in the measured startup configuration. [Logical and physical savings](../01-field-notes/logical-and-physical-savings.md) keeps the execution and memory mechanisms separate.
+In one serial BF16 vLLM comparison on a large GPU (model and VRAM size not specified here), zeroing three selected experts' contributions barely changed throughput, while the physically reduced five-dispatch configuration was about **19% faster** than that logical reference. Reduced weight residency also left about **15.45 GiB more allocation for KV** in the measured vLLM startup configuration. That allocated KV space is not measured serving capacity. [Logical and physical savings](../01-field-notes/logical-and-physical-savings.md) keeps the execution and memory mechanisms separate.
 
-On the constrained hybrid CPU/GPU target, campaign-local reduced-versus-stock decode gains were approximately **17-24%** across the relevant MTP-off and MTP-on comparisons. These runs used 64 GB system RAM and a 6 GB GPU with host-backed experts and a GPU expert cache in an adapted runtime.
+On the constrained hybrid llama.cpp target (Ryzen 7 9700X, 64 GB RAM, GTX 1660 Super 6 GB), campaign-local reduced-versus-stock decode gains were approximately **17-24%** across the relevant MTP-off and MTP-on comparisons. Experts were host-backed with a GPU expert cache. Additional usable serving capacity on this target was not measured.
 
 A separate large-GPU Q8 comparison instead measured the reduced model at about **0.94x stock decode throughput**. Structure can help in one resource regime without helping in another. The target comparisons also used different stock and reduced quantization recipes. [Measurement provenance](../01-field-notes/measurement-provenance.md) records the campaign and metric distinctions rather than pooling these results.
 

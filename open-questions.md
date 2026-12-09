@@ -40,17 +40,13 @@ The [resident/selected/normalization/contribution/execution/allocation vocabular
 
 Trace another model's routing and dispatch through its implementation and measurements. Group-limited selection, different weighting functions, token dropping, or shared-expert arrangements may require different distinctions rather than another forced fit to six columns.
 
-## How does MTP interact with the modified primary network?
-
-The graft retained the original width-eight MTP head alongside a five-execution primary network. Campaign-local MTP-on speed gains were measured, but a paired stock-on versus reduced-on quality evaluation was not completed. Tensor hash checks compared tensors before and after the graft; draft-acceptance counters recorded speculation activity, not task quality.
-
-A same-campaign comparison with and without MTP on both models, including task outcomes, acceptance counts, and end-to-end timings, could show what composes and what changes. The reason for the observed MTP-on performance difference remains open.
-
 ## Why does the width-reduction gain appear larger with MTP?
 
 **Measured:** the published consumer comparisons gained 17.2% decode with MTP off and 21.7% with MTP on, in different campaigns. **Observed:** the grafted MTP head still executed eight experts alongside the five-expert primary network.
 
-**Inferred:** in this deployment, the optimization appears to compose with speculative decoding; why the relative gain appears larger remains open. The campaign difference and quantization confound prevent reading this as a controlled interaction effect. A same-campaign stock/reduced, MTP-off/on comparison, with matched representations and quality checks, would separate this question from graft integrity.
+**Observed omission:** a paired stock-on versus reduced-on MTP quality evaluation was not completed. Tensor hash checks compared tensors before and after the graft; draft-acceptance counters recorded speculation activity, not task quality.
+
+**Inferred:** in this deployment, the optimization appears to compose with speculative decoding; why the relative gain appears larger remains open. The campaign difference and quantization confound prevent reading this as a controlled interaction effect. A same-campaign stock/reduced, MTP-off/on comparison, with matched representations and measurements of task outcomes, acceptance counts, and end-to-end timings, would separate this question from graft integrity.
 
 ## What decides whether a speculative draft pays for itself on hybrid CPU/GPU MoE serving?
 

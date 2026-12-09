@@ -54,4 +54,4 @@ The vLLM measurements in this investigation ran without MTP. The initial reduced
 
 The graft's MTP layer retained **256 resident experts and width-eight routing/execution**, while the primary network retained its heterogeneous residents and five-way execution. Reducing the primary network does not automatically make every auxiliary path structurally identical to it.
 
-MTP-on performance was measured, but a stock-on versus reduced-on quality comparison remains [open](../open-questions.md#how-does-mtp-interact-with-the-modified-primary-network). Successful loading, matching tensor hashes, and accepted draft tokens answer narrower questions.
+MTP-on performance was measured, but a stock-on versus reduced-on quality comparison remains [open](../open-questions.md#why-does-the-width-reduction-gain-appear-larger-with-mtp). Successful loading, matching tensor hashes, and accepted draft tokens answer narrower questions.
