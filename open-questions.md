@@ -4,11 +4,15 @@ An engineering uncertainty backlog, not a task list or promised research program
 
 ## What part of the gain comes from execution width versus residency?
 
-The [Qwen investigation](case-studies/qwen3.6-expert-pruning.md) now records both a faster five-dispatch configuration and lower weight residency with more KV allocation. It does not isolate how much speed came from execution width versus footprint, cache behavior, quantization, or runtime changes.
+**Status - measured and observed:** one model/runtime investigation has reached materialization and deployment. The [Qwen investigation](case-studies/moe-expert-pruning-and-width-reduction.md) records a faster five-dispatch configuration and lower weight residency with more KV allocation. It does not isolate how much speed came from execution width versus footprint, cache behavior, quantization, or runtime changes.
+
+**Open:** additional usable serving room on the consumer deployment, transfer to other runtimes/hardware, and task quality beyond the bounded evaluations and probes remain unknown.
 
 A comparison that varies dispatched width while holding the resident artifact fixed, followed by a matched physical-compaction comparison, could separate some effects. Keep runtime, workload, precision, and placement controls aligned, and measure memory as well as throughput. The [field note](01-field-notes/logical-and-physical-savings.md) identifies the two mechanisms without assigning the whole gain to either.
 
 ## Why did corresponding target runs differ by about 7.5%?
+
+**Status - measured:** there is now a concrete cross-campaign discrepancy, not just a prospective benchmarking concern.
 
 The reduced MTP-off configuration measured about 48.38 tok/s in the earlier target campaign and the grafted MTP-off configuration about 52.02 in the later one. Runtime commit, executable, and model artifact differed; thermal and background-load state were insufficiently captured. The cause is unknown.
 
@@ -20,11 +24,13 @@ The adapted llama.cpp expert cache retained a reserve based on selected width ei
 
 A controlled reserve-accounting variant could measure those consequences without changing routing semantics. Each runtime needs its own allocation audit and load test; a bookkeeping difference is not itself a demonstrated optimization.
 
-## What changes with select-five and normalize-five routing?
+## Does renormalizing over executed experts cost more as more experts are dropped?
 
-The reduced path selected and normalized eight, then retained five weights without renormalization. Selecting and normalizing five would change the combine weights, not merely remove three dispatch slots.
+**Measured:** the [rank-eight experiment](01-field-notes/execution-width-two-decisions.md) compared keeping versus rescaling the remaining seven weights. Preserving routed mass increased long-answer token cost and truncations without accuracy loss. That is evidence at one dose, not at execution width five.
 
-That arm was not evaluated. Paired routing checks and bounded task evaluations against the existing path could establish what changes before comparing speed. There is no basis yet for calling normalize-five better, worse, or equivalent.
+**Observed omission:** the reduced path selected and normalized eight, then retained five without renormalization. The renormalize-over-five arm was never run; selecting five from the outset would be another routing intervention.
+
+**Hypothesis and test:** compare both weightings on the same reduced artifact at execution width five, paired on one instance with the same accuracy/cost gates. Optionally compare per-layer hidden-state divergence from full width as a function of routing entropy. There is no basis yet for calling normalize-five better, worse, or equivalent.
 
 ## Do these width distinctions transfer to another MoE design?
 
@@ -37,6 +43,12 @@ Trace another model's routing and dispatch through its implementation and measur
 The graft retained the original width-eight MTP head alongside a five-execution primary network. Campaign-local MTP-on speed gains were measured, but a paired stock-on versus reduced-on quality evaluation was not completed. Tensor hashes and draft-acceptance counters establish integrity and activity, not task quality.
 
 A same-campaign comparison with and without MTP on both models, including task outcomes, acceptance counts, and end-to-end timings, could show what composes and what changes. The reason for the observed MTP-on performance difference remains open.
+
+## Why does the width-reduction gain appear larger with MTP?
+
+**Measured:** the published consumer comparisons gained 17.2% decode with MTP off and 21.7% with MTP on, in different campaigns. **Observed:** the grafted MTP head still executed eight experts alongside the five-expert primary network.
+
+**Open:** why the relative gain appears larger is unknown. The campaign difference and quantization confound prevent reading this as a controlled interaction effect. A same-campaign stock/reduced, MTP-off/on comparison, with matched representations and quality checks, would separate this question from graft integrity.
 
 ## Where should agent state and computation live?
 

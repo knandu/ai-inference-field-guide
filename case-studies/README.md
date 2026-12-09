@@ -7,3 +7,4 @@ Keep the account specific enough that another engineer can understand what the e
 A case study can support a reusable [field note](../README.md#finding-material), but it is not itself a general rule. Preserve important negative results as carefully as positive ones.
 
 - [Qwen3.6 expert pruning](qwen3.6-expert-pruning.md): turning logical masking into a physically smaller artifact and five-way expert execution across two adapted runtimes.
+- [MoE expert pruning and execution-width reduction](moe-expert-pruning-and-width-reduction.md): weighting versus dispatch, the failed unconstrained cut, and evidence boundaries across BF16 and quantized deployments.

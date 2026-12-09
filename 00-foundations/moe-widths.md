@@ -25,11 +25,18 @@ For the primary Qwen network, the recorded configurations were:
 | Logical five-contribution reference | 256, with excluded experts masked | 8 | 8 | 5 | 8 |
 | Physical five-execution derivative | 167-231 | 8 | 8 | 5 | 5 |
 
-All counts here concern routed experts. The shared expert is separate. The logical reference first masked the excluded resident experts before selection; it then zeroed three of the selected eight weights. Resident masking and contribution suppression were distinct operations.
+**Observed:** all counts here concern routed experts. The shared expert is separate. The physical derivative averaged about 190 residents per layer, versus the donor's 256; selected and normalization widths remained eight while execution width became five. Runtimes can encode these as one number even when the experiment requires them to differ.
+
+**Design rationale - two masking terms:** keep the intervention separate from whether it has been materialized:
+
+- **Pool masking** excludes an expert from the router's candidate pool before selection. The router still selects eight, so another candidate fills the slot. Masking alone leaves its weights resident; physical removal is what reduces resident width.
+- **Post-routing masking** zeroes a selected expert's combine weight after selection. No substitute fills the slot. It reduces contribution width; execution width changes only if dispatch actually skips the zero-weight experts.
+
+**Observed:** the logical reference applied both interventions: it masked excluded candidates before selection, then zeroed ranks six through eight while still dispatching eight. The [November and December accounts](../references.md#expert-pruning-investigation) concern these different levers, not two names for the same saving.
 
 The router still scored across each layer's resident width. "Normalize eight" describes the normalization of the selected combination weights, not a claim that only eight router scores were computed.
 
-In the reduced path, the highest-ranked five kept the weights assigned during eight-way normalization. Their sum was therefore below one; they were not scaled back up after truncation. Selecting and normalizing five would define a different model behavior.
+In the reduced path, the highest-ranked five kept the weights assigned during eight-way normalization. Their sum was therefore below one; they were not scaled back up after truncation. Selecting and normalizing five would define a different model behavior. [Reducing execution width is two decisions](../01-field-notes/execution-width-two-decisions.md) separates this weighting choice from skipped computation.
 
 The logical reference illustrates why contribution and execution need separate names: three zero-weight outputs still occupied dispatch slots. The physical path omitted those slots. Its auxiliary MTP path remained structurally different, with 256 residents and eight selected, contributing, and executed experts.
 

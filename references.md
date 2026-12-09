@@ -1,6 +1,6 @@
 # References
 
-Sources used by the current text, not a general AI bibliography. The linked pages were accessed and checked for the cited subject on 2026-12-03. Checking documentation is not reproducing its examples or validating its performance claims. Unversioned documentation can change; empirical entries should also record the versions actually used.
+Sources used by the current text, not a general AI bibliography. Unless another date is given, linked pages were accessed and checked for the cited subject on 2026-12-03. Checking documentation is not reproducing its examples or validating its performance claims. Unversioned documentation can change; empirical entries should also record the versions actually used.
 
 ## Text generation
 
@@ -58,8 +58,11 @@ Background for proposing and verifying tokens, including MTP as a speculation me
 
 ## Expert-pruning investigation
 
-The author's Qwen3.6-35B-A3B expert-pruning/model-surgery investigation, November 2026, with synthesis assembled in December 2026. Retained model-structure, vLLM, llama.cpp deployment, validation, quantization-metadata, and MTP-graft records are the primary basis for the [case study](case-studies/qwen3.6-expert-pruning.md) and its linked notes. They are author-held records, not a public reproduction package; this guide retains aggregate findings without copying protected workload data, private selection details, or runtime patches.
+**Observed source scope:** the author's Qwen3.6-35B-A3B expert-pruning/model-surgery investigation, November 2026, with synthesis assembled in December 2026. Retained model-structure, vLLM, llama.cpp deployment, validation, quantization-metadata, and MTP-graft records support the [materialization overview](case-studies/qwen3.6-expert-pruning.md). The author's supplied rank-eight characterization and weighting results also support the [execution-width note](01-field-notes/execution-width-two-decisions.md) and [integrated case study](case-studies/moe-expert-pruning-and-width-reduction.md). These are author-held results, not a public reproduction package or experiments rerun for this update.
 
-Public narrative: [Can Expert Pruning Buy Back Serving Capacity and Decode Speed?](https://www.linkedin.com/pulse/can-expert-pruning-buy-back-serving-capacity-decode-kirubanandan-6wtte/).
+**Documented public narratives, accessed 2026-12-09:**
 
-The article provides context. Where its shorthand loses distinctions between references, campaigns, validation scope, or artifacts, the guide follows the more specific investigation records.
+- [Your Model Weights Are Competing With Your KV Cache](https://www.linkedin.com/pulse/your-model-weights-competing-kv-cache-nandagopal-kirubanandan-faowe/), published November 24, 2026: candidate-pool removal, the failed unconstrained cut, public guardrails, and the original capacity question.
+- [Can Expert Pruning Buy Back Serving Capacity and Decode Speed?](https://www.linkedin.com/pulse/can-expert-pruning-buy-back-serving-capacity-decode-kirubanandan-6wtte/), published December 3, 2026: materialization, weighting contract, execution savings, deployment, and MTP.
+
+The articles provide context rather than replacing artifact- and campaign-specific evidence. Private source locations, raw evaluation content, selection details, and runtime patches are not reproduced. The exact-revision Transformers/vLLM normalization-flag claim is omitted: the evidence available for this update does not establish both upstream implementations at the revisions used.
