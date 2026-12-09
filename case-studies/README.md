@@ -8,3 +8,4 @@ A case study can support a reusable [field note](../README.md#finding-material),
 
 - [Qwen3.6 expert pruning](qwen3.6-expert-pruning.md): turning logical masking into a physically smaller artifact and five-way expert execution across two adapted runtimes.
 - [MoE expert pruning and execution-width reduction](moe-expert-pruning-and-width-reduction.md): weighting versus dispatch, the failed unconstrained cut, and evidence boundaries across BF16 and quantized deployments.
+- [Qwen4 MTP placement on a 6 GB GPU](qwen4-mtp-placement-on-a-6gb-gpu.md): paired CPU/hybrid measurements, draft placement, memory headroom, and decode versus end-to-end results.

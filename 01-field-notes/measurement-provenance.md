@@ -15,6 +15,7 @@ The short target measurements used native server decode timings: concurrency one
 - The serial vLLM comparison measured per-request decode on a 40-item subset. Its approximately 19% gain was relative to a resident-masked, five-contribution logical reference.
 - A separate vLLM concurrency sweep compared the unmodified donor with the physical derivative. Concurrency-one whole-run output throughput was 148.7 versus 154.5 tok/s, about 4%; the measured gain reached about 23-25% at concurrency 16-64. Whole-run rates include prefill and ramp/tail, so these are not interchangeable with serial decode rates.
 - On the hybrid CPU/GPU target, the relevant campaign-local decode gains were about 17-24%. A separate fully offloaded large-GPU Q8 llama.cpp comparison measured 233.7 tok/s stock versus 220.3 reduced, about 0.94x stock.
+- **Measured and derived:** in the [Qwen4 placement case](../case-studies/qwen4-mtp-placement-on-a-6gb-gpu.md), CPU-only MTP raised native decode about 20%, but AIPerf reported only +1.4% end-to-end for the short output. A decode-only metric can overstate the serving gain. Separate D/E sessions also had MTP-off medians of 34.65 and 31.46 tok/s (E 9.2% below D), reinforcing the need for session-local pairs.
 
 **A structural optimization can help in one resource regime and not another.** Do not pool these measurements into one pruning-speedup number.
 

@@ -34,6 +34,7 @@ The [Qwen expert-pruning case study](case-studies/qwen3.6-expert-pruning.md) con
 | [Logical and physical savings](01-field-notes/logical-and-physical-savings.md) | Did a logical change survive materialization and execution? |
 | [Architecture becomes runtime contract](01-field-notes/architecture-becomes-runtime-contract.md) | Where did model regularities become implementation assumptions? |
 | [Measurement provenance](01-field-notes/measurement-provenance.md) | Under what conditions does a comparison mean something? |
+| [Speculative-decoding net effect](01-field-notes/speculative-decoding-net-effect.md) | Does the draft save more work than it adds to the system? |
 | [Labels and representation](01-field-notes/labels-and-physical-representation.md) | What does an artifact label leave unspecified? |
 | [Failure boundaries](01-field-notes/failure-boundaries.md) | What can a controlled negative result establish? |
 | [Model and runtime notes](models/README.md) | What has been learned about a particular engineering object? |

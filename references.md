@@ -66,3 +66,15 @@ Background for proposing and verifying tokens, including MTP as a speculation me
 - [Can Expert Pruning Buy Back Serving Capacity and Decode Speed?](https://www.linkedin.com/pulse/can-expert-pruning-buy-back-serving-capacity-decode-kirubanandan-6wtte/), published December 3, 2026: materialization, weighting contract, execution savings, deployment, and MTP.
 
 The articles provide context rather than replacing artifact- and campaign-specific evidence. Private source locations, raw evaluation content, selection details, and runtime patches are not reproduced. The exact-revision Transformers/vLLM normalization-flag claim is omitted: the evidence available for this update does not establish both upstream implementations at the revisions used.
+
+## Qwen4-35B-A3B and MTP placement
+
+**Documented primary sources, accessed 2026-12-09:**
+
+- [Qwen's release announcement](https://github.com/QwenLM/Qwen4/blob/a2d8b7b6ebc9500b13725877f2cefacae5e72e25/README.md#news), revision `a2d8b7b6ebc9500b13725877f2cefacae5e72e25`: records the 2026-12-04 release. Its architecture introduction describes the family lineage; model-specific figures below come from the card.
+- [Official model card](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md) and [configuration](https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json), revision `c93e56b88723044caa5fb44d752795e41f7a0cc8`: parameter breakdown, GDN/QSA layout, expert counts, N-gram Embedding placement, Gated Residual, MTP, and native context.
+- [GGUF artifact snapshot](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/06c1bf24df22f0045948928730f4ac8169a81f30) and [LFS metadata](https://huggingface.co/api/models/ggml-org/Qwen4-35B-A3B-GGUF/revision/06c1bf24df22f0045948928730f4ac8169a81f30?blobs=true), revision `06c1bf24df22f0045948928730f4ac8169a81f30`: public identities for the three Q4_K_M shards and Q8_0 MTP sidecar.
+- [llama.cpp runtime commit](https://github.com/ggml-org/llama.cpp/commit/a274a3948fa5c917d54a3f28fe8af74bca513688), `a274a3948fa5c917d54a3f28fe8af74bca513688`: identifies the supplied CPU/CUDA builds, not a Qwen support PR or a reproduced build.
+- [PR #33007](https://github.com/ggml-org/llama.cpp/pull/33007), [PR #33976](https://github.com/ggml-org/llama.cpp/pull/33976), [issue #33673](https://github.com/ggml-org/llama.cpp/issues/33673), and [issue #34117](https://github.com/ggml-org/llama.cpp/issues/34117): QSA row-list execution, PLE caching, draft-mtp replay, and embedded-MTP recognition respectively. Used only for the implementation watch list, not as evidence of this experiment's performance.
+
+**Observed experiment source:** the supplied personal Qwen4 MTP-placement summary supports the [case study](case-studies/qwen4-mtp-placement-on-a-6gb-gpu.md), [model observations](models/qwen4-35b-a3b.md), and [net-effect field note](01-field-notes/speculative-decoding-net-effect.md). The full report was unavailable; measurements were not rerun. Derived percentages use the displayed medians and supplied token counts; AIPerf changes and drafting-iteration ratios remain reported values.

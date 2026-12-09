@@ -7,3 +7,4 @@ Future notes should distinguish documented architecture and runtime contracts fr
 Link the model card and technical documentation for baseline facts, case studies for particular investigations, and field notes for reusable lessons. A model family name is not a substitute for artifact identity.
 
 - [Qwen3.6-35B-A3B](qwen3.6-35b-a3b.md): donor structure, the reduced derivative, hybrid attention, routing widths, and the separate MTP path.
+- [Qwen4-35B-A3B](qwen4-35b-a3b.md): n-gram lookup capacity, residual-stream mixing, pinned artifacts, expert-cache measurements, and MTP placement.

@@ -52,6 +52,12 @@ A same-campaign comparison with and without MTP on both models, including task o
 
 **Inferred:** in this deployment, the optimization appears to compose with speculative decoding; why the relative gain appears larger remains open. The campaign difference and quantization confound prevent reading this as a controlled interaction effect. A same-campaign stock/reduced, MTP-off/on comparison, with matched representations and quality checks, would separate this question from graft integrity.
 
+## What decides whether a speculative draft pays for itself on hybrid CPU/GPU MoE serving?
+
+**Measured:** the [Qwen4 placement case](case-studies/qwen4-mtp-placement-on-a-6gb-gpu.md) recorded similar draft acceptance alongside both decode gains and substantial losses. **Hypotheses:** VRAM oversubscription and CPU contention may explain different slow configurations, but their time costs were not isolated.
+
+**Hypothesis/checks, not run:** record the fallback policy and repeat with NVIDIA's "Prefer No Sysmem Fallback" selected; separate CPU draft threads/affinity; sample shared GPU memory continuously during timed requests. The [field note](01-field-notes/speculative-decoding-net-effect.md#discriminating-checks-not-yet-run) states what each check could discriminate. **Derived:** end-to-end and native decode measurements are both needed.
+
 ## Where should agent state and computation live?
 
 **Status:** framing only; no agent implementation or preferred allocation is established.
